@@ -2,9 +2,9 @@
 
 | Node | Exact scope | Dependencies | Status at FV-P03-02 |
 |---|---|---|---|
-| F0 | Labelled finite carrier, associative unital table, positive words, E | none | build pass at FV-P03-01; dependency audit pending |
-| F1 | Lemma 2, including equivalence of positive derivations and words | F0 | build pass; internal semantic review pass; dependency audit pending |
-| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | revised draft; rank and nonadaptive budget existence, quotient multiplication and decision bridge drafted; CI pending; full model bridge open |
+| F0 | Labelled finite carrier, associative unital table, positive words, E | none | build + audit pass at Repair A; internal review pass; independent review pending |
+| F1 | Lemma 2, including equivalence of positive derivations and words | F0 | build + audit pass at Repair A; internal review pass; independent review pending |
+| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | partial model build + audit pass; rank and nonadaptive budget existence, quotient multiplication and nonadaptive decision bridge checked; full model bridge open |
 | G0 | finite Green stability, D=J, H-size identity, regularity | F0 | not formalized; check Mathlib coverage |
 | L3 | local family factorization, exterior invariance, regular interior signatures, nonregular missing/present dichotomy | F0,G0,M0 | not formalized |
 | A0 | eqs (1),(2): minimum rank, leading coefficient, prime-factor multiplicity and composite status recovery | L3,F1 | not formalized |
@@ -31,3 +31,6 @@ Theorem 1: for each of both models and each of decision/counting × adaptive/non
 ## Publication milestones
 
 First core theorem, then sharp extensions (T11), all-fixed-level count (T12), separation (T13) and later refinements only as needed. Review mathematical correctness and source priority independently. Preserve historical source; prepare a distinct publication manuscript after scope is chosen. 
+
+## Verified build evidence
+Run 46170057425 / job 141056210423 at commit `3b11752bb08fc5cc48ed7b627629f059d320ebfc`: full build and all 28 listed dependency checks passed. F0/F1 internally accepted, independent review outstanding. M0 is partial; no downstream theorem is certified by this run. See [batch report](reviews/FV-P03-02.md).
