@@ -3,9 +3,12 @@
 
 **تاريخ التأسيس:** 28/11/2026  
 **الفرع:** `research/generative-primality`  
-**الحالة:** GP-S01 مكتملة؛ GP-T01–GP-T05، لا ادعاء أسبقية.
+**الحالة:** GP-S02 مكتملة؛ GP-T01–GP-T10، لا ادعاء أسبقية.
 
 ## أحدث دراسة
+[GP-S02 — الهوية المرجعية](generative/studies/GP-S02-reference-identity.md): تغيير الهوية، خارج القسمة، حدود حفظ التوليد، وسبق siphons. [التدقيق](generative/results/gp-s02-audit.json).
+
+## الدراسة السابقة
 [GP-S01 — ماهية التفاعل التوليدي واختلاف الأنواع](generative/studies/GP-S01-typed-generative-interactions.md): انفصال الأنواع، صورتا الامتناع، الظهور الأول وقيد الفئات، أثر اتجاه العلاقة وإسقاط النوع. [التدقيق الحسابي](generative/results/gp-s01-audit.json).
 
 ## الفكرة الحاكمة

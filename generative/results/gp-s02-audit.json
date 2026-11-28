@@ -1,0 +1,12 @@
+{
+  "rule_systems": 4096,
+  "partition_cases": 20480,
+  "identity_tests": 61440,
+  "seed_tests": 163840,
+  "strict_abstract_reachability": 1152,
+  "union_tests": 16384,
+  "unary_functions": 27,
+  "congruence_seed_tests": 792,
+  "coarsening_gains": 1920,
+  "coarsening_losses": 3456
+}
