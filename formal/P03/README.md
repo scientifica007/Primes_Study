@@ -1,6 +1,6 @@
-# P03 formal verification — FV-P03-01
+# P03 formal verification — FV-P03-02
 
-**Date:** 28/11/2026. **Status:** initial implementation, NOT yet verified by Lean at creation.
+**Date:** 28/11/2026. **Status:** Foundations built in run 46168867936; first full build failed in OracleModel; dependency audit skipped. Revised model is an unverified draft pending CI.
 
 Source: [manuscript v1.21](https://github.com/scientifica007/Primes_Study/blob/83b737a5a3bc3b91afe03837a54057cfe64a26c2/priority/manuscripts/sharp-indispensable-query-complexity.md), Git blob `21152a90f38ec6cc23b0e7a2270388a3569ba5e4`. No change to source branch, main or general formal branch. No T numbering. Dedicated branch: research/P03-formal-verification.
 
@@ -9,6 +9,7 @@ Goal: formalize Theorem 1 first, then assess Theorems 11, 12, 13 and later bound
 - [Dependency map and acceptance gates](DEPENDENCIES.md)
 - [Declaration/status register](STATUS.csv)
 - [First batch review](reviews/FV-P03-01.md)
+- [Second batch review](reviews/FV-P03-02.md)
 - [Foundations](P03/Foundations.lean)
 - [Oracle model](P03/OracleModel.lean)
 - [CI](../../.github/workflows/p03-formal-verification.yml)

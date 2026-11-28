@@ -1,10 +1,10 @@
 # Dependency map — manuscript v1.21, Sections 1–7
 
-| Node | Exact scope | Dependencies | Initial status |
+| Node | Exact scope | Dependencies | Status at FV-P03-02 |
 |---|---|---|---|
-| F0 | Labelled finite carrier, associative unital table, positive words, E | none | draft |
-| F1 | Lemma 2, including equivalence of positive derivations and words | F0 | draft |
-| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | draft definitions; equivalence and optimal cost not formalized |
+| F0 | Labelled finite carrier, associative unital table, positive words, E | none | build pass at FV-P03-01; dependency audit pending |
+| F1 | Lemma 2, including equivalence of positive derivations and words | F0 | build pass; internal semantic review pass; dependency audit pending |
+| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | revised draft; rank and nonadaptive budget existence, quotient multiplication and decision bridge drafted; CI pending; full model bridge open |
 | G0 | finite Green stability, D=J, H-size identity, regularity | F0 | not formalized; check Mathlib coverage |
 | L3 | local family factorization, exterior invariance, regular interior signatures, nonregular missing/present dichotomy | F0,G0,M0 | not formalized |
 | A0 | eqs (1),(2): minimum rank, leading coefficient, prime-factor multiplicity and composite status recovery | L3,F1 | not formalized |

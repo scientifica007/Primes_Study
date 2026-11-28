@@ -46,7 +46,8 @@ jobs:
           names = ['generated_mono', 'generated_avoids', 'indispensable_iff_noWitness',
                    'dispensable_iff_witness', 'wordValue_append', 'generated_iff_positiveWord',
                    'strong_implies_reduced', 'adaptive_zero_indistinguishable',
-                   'nonadaptive_transcript_indistinguishable']
+                   'nonadaptive_transcript_indistinguishable',
+                   'generates_univ', 'g_card_pos', 'exists_rank', 'rank_unique', 'exists_unique_rank', 'table_eq_of_mul_eq', 'full_table_nonadaptive', 'exists_unique_optimalBudget', 'nonadaptive_optimum_exists', 'reduced_fibre_nonempty', 'strong_fibre_nonempty', 'adaptive_restrict', 'nonadaptive_restrict', 'emptyE_eq_decide_count_zero', 'nonadaptive_decision_from_count', 'quotient_mul_mask', 'masked_mul_iff_quotient_mul', 'one_not_mem_ideal', 'masked_mul_determines_one']
           for name in names:
               m = re.search(r"'P03\." + name + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", out)
               assert m, 'Missing audit: ' + name

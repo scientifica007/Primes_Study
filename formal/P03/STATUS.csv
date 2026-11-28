@@ -1,7 +1,7 @@
 id,source,status,lean_declaration,evidence
-F0,Sections 1-2,draft_pending_build_and_review,P03.Table;P03.Generated;P03.Generates;P03.Indispensable,
-F1,Lemma 2,draft_pending_build_and_review,P03.indispensable_iff_noWitness;P03.dispensable_iff_witness;P03.generated_iff_positiveWord,
-M0,Section 1,draft_definitions_pending_model_bridge,P03.SameReduced;P03.SameStrong;P03.Strategy;P03.AdaptiveSolves;P03.NonadaptiveSolves,
+F0,Sections 1-2,build_pass_internal_semantic_review_audit_pending,P03.Table;P03.Generated;P03.Generates;P03.Indispensable,run 46168867936 job 141052482290 commit f83180a8220c78224c1301542ea0e4ce27131367
+F1,Lemma 2,build_pass_internal_semantic_review_audit_pending,P03.indispensable_iff_noWitness;P03.dispensable_iff_witness;P03.generated_iff_positiveWord,run 46168867936 job 141052482290 commit f83180a8220c78224c1301542ea0e4ce27131367
+M0,Section 1,revised_draft_pending_build_and_model_bridge,P03.SameReduced;P03.SameStrong;P03.Strategy;P03.AdaptiveSolves;P03.NonadaptiveSolves;P03.exists_unique_rank;P03.nonadaptive_optimum_exists;P03.masked_mul_iff_quotient_mul;P03.nonadaptive_decision_from_count,initial run 46168867936 failed OracleModel lines 86 and 90; FV-P03-02 retry pending
 G0,Section 2,not_formalized,,
 L3,Lemma 3,not_formalized,,
 A0,Equations 1-2,not_formalized,,
