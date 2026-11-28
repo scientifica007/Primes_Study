@@ -54,8 +54,9 @@ theorem greenJ_iff_mutual (T : Table A) (x y : A) :
   constructor
   · intro h
     change twoSidedIdeal T x = twoSidedIdeal T y at h
-    rw [h]
-    exact ⟨fun _ h => h, fun _ h => h⟩
+    change twoSidedIdeal T x ⊆ twoSidedIdeal T y ∧
+      twoSidedIdeal T y ⊆ twoSidedIdeal T x
+    exact ⟨fun _ hz => h ▸ hz, fun _ hz => h.symm ▸ hz⟩
   · rintro ⟨hxy,hyx⟩
     exact Set.Subset.antisymm hxy hyx
 
