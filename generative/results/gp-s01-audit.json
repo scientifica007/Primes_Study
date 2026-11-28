@@ -1,0 +1,8 @@
+{
+  "systems": 4352,
+  "class_tests": 29440,
+  "seed_tests": 79104,
+  "disjoint_type_tests": 7052,
+  "strict_class_counterexamples": 3520,
+  "arithmetic_targets": 100
+}
