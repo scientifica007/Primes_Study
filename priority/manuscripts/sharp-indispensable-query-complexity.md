@@ -1,6 +1,6 @@
 # Sharp Multiplication-Table Query Complexity for Indispensable Elements in Finite Monoids
 
-**Research manuscript, version 1.17 — 28 November 2026**
+**Research manuscript, version 1.18 — 28 November 2026**
 
 Relational Primality research project. Draft for mathematical review; author list, affiliations and contribution statement to be confirmed before public submission. Not externally refereed.
 
@@ -8,7 +8,7 @@ Relational Primality research project. Draft for mathematical review; author lis
 
 ## Abstract
 
-Let $M$ be a finite labelled monoid of order $n$. An element is indispensable if it belongs to every subset generating $M$ by nonempty products. We study the deterministic multiplication-table query complexity of deciding whether indispensable elements exist and of counting them. The supplied side data consist of a designated nonempty proper ideal, its labelled Rees quotient, every product involving the ideal, all labelled principal left and right ideals, and the rank and number of minimum-cardinality generating subsets. Computation on these data is unrestricted. We prove that the worst-case query complexities of both tasks, adaptive and nonadaptive, are $n^2/16+o(n^2)$. The upper bound combines an invariant local generating-set decomposition with a prime-factor-count identity, regular localization of witnesses for nonregular Green classes, and a weighted graph inequality that accounts for the interior target classes. The lower bound uses two rectangular bands and a null ideal with target class sizes $1,4,2,2$. Two promised families have identical side data and complete inclusion-minimal generating-set size enumerators but opposite emptiness verdicts. A padding construction yields lower bounds at every sufficiently large order. More generally we give an upper bound for recovering the presence statuses of selected nonregular classes of prescribed minimum size. When one, two or three further ordinary generating-set coefficients are supplied, a non-equivariant rectangular-band construction gives matching sharp leading coefficients 1/24, 1/32 and 1/32 respectively (Section 8). For every fixed number of additional coefficients, the cardinality problem has sharp leading coefficient $1/(4s_L)$, where $s_L$ is a finite arithmetic collision threshold (Section 9). The emptiness problem is distinguished from cardinality for the remaining open levels. At L=4,5, grouped-exit compression and refined graph charges prove that the worst-case deterministic emptiness coefficient is strictly smaller than the sharp cardinality coefficient 1/36 (Section 11). For $L=4,5$ the sharp decision coefficient on sequences with sublinear ideal size is $1/40$, obtained by generator-class sweeps (Section 12). A linear small-region sweep charge improves the uniform unrestricted decision bound to $(1-1/15000)^2/36$ and the sublinear-ideal remainder to $O(n^{3/2}\sqrt{|K|})$ (Section 13). A six-coordinate weighted plan and hybrid mixed-region charge improve the unrestricted decision bound to $(1-11/39500)^2/36$; sublinear relevant target mass (or sublinear weighted canonical edge count) suffices for the sharp upper leading coefficient relative to the exterior mass, even without a sublinear ideal (Section 14). A weighted triangle charge for double-role vertices of the small-dimension region reduces the clipped graph surcharge to $5\eta/6$ and localizes the residual cost to exceptional area-nine blocks, improving the unrestricted upper coefficient to $(1-11/18500)^2/36$ (Section 15). Local generator sweeps and sharper quadratic charging reduce the clipped surcharge to $5\eta/9$, or $\eta/2$ in an integrated sweep graph, and improve the unrestricted upper bound to $(1-1/1150)^2/36$ (Section 16).
+Let $M$ be a finite labelled monoid of order $n$. An element is indispensable if it belongs to every subset generating $M$ by nonempty products. We study the deterministic multiplication-table query complexity of deciding whether indispensable elements exist and of counting them. The supplied side data consist of a designated nonempty proper ideal, its labelled Rees quotient, every product involving the ideal, all labelled principal left and right ideals, and the rank and number of minimum-cardinality generating subsets. Computation on these data is unrestricted. We prove that the worst-case query complexities of both tasks, adaptive and nonadaptive, are $n^2/16+o(n^2)$. The upper bound combines an invariant local generating-set decomposition with a prime-factor-count identity, regular localization of witnesses for nonregular Green classes, and a weighted graph inequality that accounts for the interior target classes. The lower bound uses two rectangular bands and a null ideal with target class sizes $1,4,2,2$. Two promised families have identical side data and complete inclusion-minimal generating-set size enumerators but opposite emptiness verdicts. A padding construction yields lower bounds at every sufficiently large order. More generally we give an upper bound for recovering the presence statuses of selected nonregular classes of prescribed minimum size. When one, two or three further ordinary generating-set coefficients are supplied, a non-equivariant rectangular-band construction gives matching sharp leading coefficients 1/24, 1/32 and 1/32 respectively (Section 8). For every fixed number of additional coefficients, the cardinality problem has sharp leading coefficient $1/(4s_L)$, where $s_L$ is a finite arithmetic collision threshold (Section 9). The emptiness problem is distinguished from cardinality for the remaining open levels. At L=4,5, grouped-exit compression and refined graph charges prove that the worst-case deterministic emptiness coefficient is strictly smaller than the sharp cardinality coefficient 1/36 (Section 11). For $L=4,5$ the sharp decision coefficient on sequences with sublinear ideal size is $1/40$, obtained by generator-class sweeps (Section 12). A linear small-region sweep charge improves the uniform unrestricted decision bound to $(1-1/15000)^2/36$ and the sublinear-ideal remainder to $O(n^{3/2}\sqrt{|K|})$ (Section 13). A six-coordinate weighted plan and hybrid mixed-region charge improve the unrestricted decision bound to $(1-11/39500)^2/36$; sublinear relevant target mass (or sublinear weighted canonical edge count) suffices for the sharp upper leading coefficient relative to the exterior mass, even without a sublinear ideal (Section 14). A weighted triangle charge for double-role vertices of the small-dimension region reduces the clipped graph surcharge to $5\eta/6$ and localizes the residual cost to exceptional area-nine blocks, improving the unrestricted upper coefficient to $(1-11/18500)^2/36$ (Section 15). Local generator sweeps and sharper quadratic charging reduce the clipped surcharge to $5\eta/9$, or $\eta/2$ in an integrated sweep graph, and improve the unrestricted upper bound to $(1-1/1150)^2/36$ (Section 16). Selective exceptional charging absorbs the small residual edges and bounds the large ones by a two-mass inequality, proving the unrestricted upper coefficient $211/7920$ symbolically (Section 17).
 
 **Keywords:** finite monoids; indispensable generators; Green relations; multiplication-table oracle; generating-set enumerators; deterministic query complexity.
 
@@ -754,6 +754,78 @@ where $F_1$ uses normalized x,y and $F_0(w)=\max((x+y)w,xy+w\max(x,y))/10$, and 
 
 See the [full report](../reviews/P03-L4-local-sweeps-quadratic-charge-2026-11-28.md) and [executed exact audit](../experiments/L4-local-sweep-quadratic-audit.py). The universal coefficient remains open.
 
+## 17. Selective exceptional charging
+
+**Theorem 19 (selective charge and symbolic separation).** Retain the hypotheses and metadata of Theorem 18(c). For an integer $B>9$ use its partition and residual exceptional groups. Fix an integer $C\ge9$. A residual exceptional edge is called small if the opposite dimension of its endpoint in $Z$ is at most $C$: for $X\to Z$ of shape $(1,9)$ this means $l_J\le C$, and for the dual shape it means $r_I\le C$. Let $e_s$ count these small edges. Let $U$ be the total mass of distinct remaining right endpoints in $Z$, and $V$ that of distinct remaining left endpoints in $Z$ (only endpoints of nonsmall residual edges). Then
+\[
+\begin{split}
+D_L(n;\mathrm{metadata})\le{}&
+\frac{(m+\eta/2+2Ce_s)^2}{40}+H_1+\frac{m^2}{9B}
++\frac{\eta(B-1)^2}{10}\\
+&+\min\left\{\frac{m(U+V)}{180},
+\frac{(C+1)m^2}{720(C-1)}+\frac{m^2}{90B}\right\}.
+\end{split}\tag{M}
+\]
+In particular, for fixed $C$, choosing $B=\max(10,\lceil n^{1/3}\rceil)$ gives
+\[
+D_L(n;\mathrm{metadata})\le
+\frac{(n+(C-12)k/16)^2}{40}
++\frac{(C+1)m^2}{720(C-1)}+O(n^{5/3}).\tag{N}
+\]
+At $C=12$, for both structural side-data models and both deterministic adaptivity regimes,
+\[
+\boxed{\frac1{40}\le\liminf_{n\to\infty}\frac{D_L(n)}{n^2}
+\le\limsup_{n\to\infty}\frac{D_L(n)}{n^2}
+\le\frac{211}{7920}<\frac1{36}=\lim_{n\to\infty}\frac{C_L(n)}{n^2}},\quad L=4,5.\tag{O}
+\]
+The guaranteed coefficient gap is $1/880$. This is a symbolic upper bound, not an unrestricted sharpness claim.
+
+*Proof.* Start with the genuine nonadaptive plan (K). Partition its local correction $T_{\rm loc}=T_s+T_b$ according to the above distinction. Every small $Z$ endpoint has mass at most $9C$ by Green incidence. The raw positive excess per small edge is at most $N_iN_j/90\le mC/10$, also an upper bound for its share under the local-sweep option. Therefore $T_s\le mCe_s/10$. Each exceptional edge needs distinct targets of sizes $2,3,4,6,8,9$; target sets assigned to distinct edges are disjoint. Thus $t\ge32e_s$, $k\ge32e_s$ and $\eta=h+t/2\le k-16e_s$. Since $m+\eta/2\ge m$, expanding the square proves
+\[
+(m+\eta/2)^2/40+T_s\le(m+\eta/2+2Ce_s)^2/40.
+\]
+Moreover $m+k\le n$, and
+\[
+m+\eta/2+2Ce_s\le n-k/2+(2C-8)e_s\le n+(C-12)k/16.\tag{P}
+\]
+All quantities squared here are nonnegative.
+
+For nonsmall residual endpoints, the right-endpoint set ($r_J=9,l_J>C$) and the left-endpoint set ($l_I=9,r_I>C$) are disjoint, since $C\ge9$. Thus $U+V\le Z\le R=m-X-Y$. Put $\alpha=(C-1)/(2(C+1))=1/2-1/(C+1)$. By the per-class generator bound of Section 12, the global nonunit L-generator-class count is at most $(X+R)/2+Y/B-\alpha U$, and its R-dual at most $(Y+R)/2+X/B-\alpha V$. Indeed the ordinary half-mass contribution on the respective nonsmall endpoint set improves to $1/(C+1)$ times its mass. The global counts are also at most $m/2$. Local counts are bounded by their respective global counts. The elementary inequality
+\[
+[\min(P,\sigma)-0.9P]_+\le \min(P,\sigma)/10
+\]
+and $P_J\le X$ (dually $P_I\le Y$) now give
+\[
+90T_b\le
+U\min(X,(X+R)/2-\alpha U)+
+V\min(Y,(Y+R)/2-\alpha V)+(UY+VX)/B.\tag{Q}
+\]
+This uses that increasing the second argument of a minimum by a nonnegative amount increases the minimum by at most that amount. The simpler global bound gives $T_b\le m(U+V)/180$.
+
+**Two-mass inequality.** For any nonnegative $X,Y,R,U,V$ with $X+Y+R=m$, $U+V\le R$, and $0<\alpha\le1/2$, the sum of the first two terms of (Q) is at most $m^2/(16\alpha)$. By symmetry assume $U\ge V$; $U=0$ is immediate. If $U\ge2V$, the function $f(x)=U\min(x,(x+R)/2-\alpha U)$ increases by at least $U y/2$ when $x$ increases by $y\ge0$ (both affine slopes are at least $U/2$). The second term is at most $VY\le UY/2$. Transfer $Y$ to $X$ and bound the result by
+\[
+U(m/2-\alpha U)\le m^2/(16\alpha)
+\]
+by completing the square. If $V\le U<2V$, take the convex combination of the two arguments of the first minimum with weight $2V/U-1$ on $X$. Multiplying by $U$ gives the upper bound $VX+(U-V)(R-2\alpha U)$. Adding the second term, at most $VY$, yields
+\[
+\begin{split}
+Vm+(U-2V)R-2\alpha U(U-V)
+&\le Vm+(1-2\alpha)U(U-V)-2V^2\\
+&\le Vm-4\alpha V^2\le m^2/(16\alpha),
+\end{split}
+\]
+using $R\ge U+V$, $U-2V\le0$, $U(U-V)\le2V^2$, and $1-2\alpha\ge0$. This proves the inequality, including zero masses and boundary cases. For the chosen $\alpha$ with $C\ge9$, the scalar inequality is attained at $m=4(C-1)$, $U=R=2(C+1)$, $X=m-U$, $V=Y=0$; this is only a numerical equality example, not a realizable monoid or a query lower bound.
+
+Substitute the inequality into (Q), use $UY+VX\le m^2$, and divide by 90. The bound is
+\[
+T_b\le\frac{(C+1)m^2}{720(C-1)}+\frac{m^2}{90B}.
+\]
+Together with the alternate global bound, (K) and (P), this proves (M). Since $H_1\le m^2/B$, the total displayed threshold remainder using the quadratic bound on $T_b$ is at most $101m^2/(90B)+\eta(B-1)^2/10=O(n^{5/3})$ at the stated $B$, uniformly in the metadata. This gives (N). At $C=12$, (N) is $n^2/40+13m^2/7920+O(n^{5/3})\le211n^2/7920+O(n^{5/3})$. The inherited lower and cardinality coefficients complete (O). $\square$
+
+**Restricted sharpness and remaining obstruction.** If the total mass $U+V=o(n)$ for the indicated choice of $B$ and a fixed $9\le C\le12$, (M) and (P) give $(n-(12-C)k/16)^2/40+o(n^2)$. Thus at $C=12$ no subquadratic assumption on the small exceptional correction is needed. At $C=9$ this bound is $(n-3k/16)^2/40+o(n^2)$, strictly below $n^2/40$ at fixed positive ideal density. The fixed-ideal area-ten lower family has no exceptional edges and gives sharp worst-case coefficient $1/40$ on the restricted class. These are sufficient, not necessary or automatically satisfied, conditions. For fixed $C$ and $k/n\to\rho$, (N) also gives the upper coefficient $(1+(C-12)\rho/16)^2/40+(C+1)(1-\rho)^2/[720(C-1)]$. The scalar equality example does not establish feasibility of simultaneous saturation of (K), the target budget and (Q). Removing this relaxation gap is a possible next step. No new lower family is claimed.
+
+See the [full report](../reviews/P03-L4-selective-exception-charge-2026-11-28.md) and [executed supplementary exact audit](../experiments/L4-selective-exception-charge-audit.py). Theorem 19 is symbolic; the audit is not a premise of its proof.
+
 ## Appendix A. Reproducibility and limitations
 
 The mathematical proofs above do not depend on computation. To check the smallest balanced construction directly, the archived [C++ enumerator](../experiments/independent-generation-enumerator-audit.cpp) computes the closure of every nonempty subset of five order-20 tables ($p=1,q=2$), including one unbalanced baseline, without relying on formulas for generating sets. Its exact repository blob (Git SHA-1 0be53a45f024cfc79cf2a27a5ea722fff416e709) was reproduced locally, compiled with the command below and actually executed on 24 November 2026.
@@ -819,4 +891,4 @@ The following are background references and neighboring work, not a comprehensiv
 
 ## Editorial status
 
-Internal mathematical manuscript, not a submitted or accepted paper. The user-supplied Pin text is now available; the prior access blocker is removed. The source-evidence correction at the start and the linked provenance record govern all older source-review assertions, including those embedded in references and historical notes. Bibliographic leads are retained for fresh verification, not represented as independently verified reading. The earlier directly supplied Chang text, supplied Pin text, and current Hall–Munn and East–Higgins targeted reads have direct retrieval evidence. No external referee or comprehensive priority certification. The new surjection lemma changes only the proof of size domination, not previously stated query coefficients. The exact general decision coefficient for L=4,5 remains open, but v1.12 proves a strict asymptotic separation of decision from cardinality (Theorem 13). No new literature retrieval or priority claim in v1.12. Version 1.13 proves the sharp sublinear-ideal decision coefficient and improves the explicit unrestricted limsup, while the unrestricted exact coefficient remains open; no new literature retrieval in v1.13. Version 1.14 establishes Theorem 15 (linear Z-edge sweep charge, stronger finite-size bound and explicit strict gap); a limited new web search examined result excerpts only, not full papers, and does not change PARTIAL_OVERLAP. Version 1.15 proves Theorem 16 with a six-plan weighted target budget and mixed-Z hybrid; the exact dyadic certificate bounds the remaining relaxed continuous inequality. The unrestricted optimum is still open, and PARTIAL_OVERLAP remains. Version 1.16 proves Theorem 17 using the weighted triangle charge, a restricted exceptional excess, and a new exact interval certificate for the uniform numerical bound. The unrestricted optimum is not settled, and no new lower family or historical priority verdict is claimed. Version 1.17 proves Theorem 18 with local upper-set sweeps, a sharper quadratic charge, an integrated sweep graph and a refined size-nine density split. No new historical priority verdict or unrestricted sharpness claim. Authorship, AI assistance disclosure, independent proof review and systematic literature comparison must be settled before publication.
+Internal mathematical manuscript, not a submitted or accepted paper. The user-supplied Pin text is now available; the prior access blocker is removed. The source-evidence correction at the start and the linked provenance record govern all older source-review assertions, including those embedded in references and historical notes. Bibliographic leads are retained for fresh verification, not represented as independently verified reading. The earlier directly supplied Chang text, supplied Pin text, and current Hall–Munn and East–Higgins targeted reads have direct retrieval evidence. No external referee or comprehensive priority certification. The new surjection lemma changes only the proof of size domination, not previously stated query coefficients. The exact general decision coefficient for L=4,5 remains open, but v1.12 proves a strict asymptotic separation of decision from cardinality (Theorem 13). No new literature retrieval or priority claim in v1.12. Version 1.13 proves the sharp sublinear-ideal decision coefficient and improves the explicit unrestricted limsup, while the unrestricted exact coefficient remains open; no new literature retrieval in v1.13. Version 1.14 establishes Theorem 15 (linear Z-edge sweep charge, stronger finite-size bound and explicit strict gap); a limited new web search examined result excerpts only, not full papers, and does not change PARTIAL_OVERLAP. Version 1.15 proves Theorem 16 with a six-plan weighted target budget and mixed-Z hybrid; the exact dyadic certificate bounds the remaining relaxed continuous inequality. The unrestricted optimum is still open, and PARTIAL_OVERLAP remains. Version 1.16 proves Theorem 17 using the weighted triangle charge, a restricted exceptional excess, and a new exact interval certificate for the uniform numerical bound. The unrestricted optimum is not settled, and no new lower family or historical priority verdict is claimed. Version 1.17 proves Theorem 18 with local upper-set sweeps, a sharper quadratic charge, an integrated sweep graph and a refined size-nine density split. No new historical priority verdict or unrestricted sharpness claim. Version 1.18 proves Theorem 19 symbolically, with selective absorption and a two-mass inequality; the exact coefficient remains open. A finite exact supplementary numerical audit is not a formal proof or a monoid enumeration. New literature searches examined result excerpts only; no new historical priority verdict. Authorship, AI assistance disclosure, independent proof review and systematic literature comparison must be settled before publication.
