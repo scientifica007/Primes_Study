@@ -19,7 +19,6 @@ theorem run_liftStrategy (T : Table A) (k : Nat) (s : Strategy A B k) :
   induction k with
   | zero => rfl
   | succ k ih =>
-    change _ = run T (k+1) s
     cases s with
     | inl z => rfl
     | inr p =>
@@ -31,6 +30,7 @@ theorem adaptive_budget_mono (F : Table A → Prop) (target : Table A → B)
     AdaptiveSolves F target k := by
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hle
   subst k
+  clear hle
   induction d with
   | zero => exact hs
   | succ d ih =>
@@ -87,7 +87,7 @@ theorem nonadaptive_implies_adaptive (T0 : Table A) (F : Table A → Prop)
       (fun q : ↥Q => T.mul q.val.1 q.val.2) := by
     funext q
     apply list_transcript_agree (Classical.choose hex) T qs hu.2 q.val
-    simpa [qs] using q.property
+    simp [qs]
   simp only [output, dif_pos hex]
   exact (hsolve _ hu.1).symm.trans ((congrArg decode hagree).trans (hsolve T ht))
 

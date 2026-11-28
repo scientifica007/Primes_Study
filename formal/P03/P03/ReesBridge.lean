@@ -92,7 +92,8 @@ theorem rees_zero_absorbs (T : Table A) (K : Set A) (hi : ProperIdeal T K)
     reesMul T K hi x (reesZero T K hi) = reesZero T K hi := by
   constructor <;> apply Subtype.ext
   · cases x.val <;> rfl
-  · cases x.val <;> rfl
+  · change quotientMul T K x.val none = none
+    cases x.val <;> rfl
 
 theorem masked_iff_reesTable_eq (T U : Table A) (K : Set A)
     (ht : ProperIdeal T K) (hu : ProperIdeal U K) :
