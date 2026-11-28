@@ -4,3 +4,6 @@ import P03.OracleCosts
 import P03.ReesBridge
 import P03.OracleNormalization
 import P03.MetadataBridge
+import P03.ChargedPaths
+import P03.CostComparisons
+import P03.SideDataClosure
