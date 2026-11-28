@@ -40,3 +40,6 @@ New drafts in OracleCosts and ReesBridge; prior build evidence remains tied to R
 
 ## FV-P03-03 Repair A and continuation
 Run 46171634303 / job 141061138879 at commit `63fad20bfbff51c82446c993ab507cb21d678542`: all 53 declaration audits and complete build passed. OracleCosts and ReesBridge internally checked against their precise definitions; model bridge remains partial. New OracleNormalization and MetadataBridge declarations pending CI. Main theorem uses L=0, not arbitrary L. Remaining: complete semantic review of stronger metadata and all-orders cost comparisons; demonstrate exact charged-path model equivalence and labelled relabelling where needed. No Green results yet.
+
+## FV-P03-03 Repair B
+Run 46172338656 / job 141063323221 at commit `8d9842ec445a92b7a4e6dc27710e6305138e2b09`: all four previously certified modules and OracleNormalization built; MetadataBridge failed at 17:32, with expected True rather than equality after simplification. No full build or dependency audit. Repair B replaces the reflexivity proof of the simplified proposition with True.intro. The 53 previously audited declarations retain their verified evidence; nine normalization declarations have build evidence only; eight metadata declarations remain pending full build and audit. No changes to the manuscript, statements, dependency lock, or audit gates.

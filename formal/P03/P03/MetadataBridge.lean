@@ -14,7 +14,7 @@ theorem generating_card_pos (T : Table A) (S : Finset A)
   apply Finset.card_pos.mpr
   refine ⟨S, ?_⟩
   simp only [generatorSetsOfSize, Finset.mem_filter, Finset.mem_powersetCard]
-  exact ⟨⟨Finset.subset_univ S, rfl⟩, hs⟩
+  exact ⟨⟨Finset.subset_univ S, True.intro⟩, hs⟩
 
 theorem rank_le_generating_card (T : Table A) (r : Nat) (hr : IsRank T r)
     (S : Finset A) (hs : Generates T (↑S : Set A)) : r ≤ S.card := by
