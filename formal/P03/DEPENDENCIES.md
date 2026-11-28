@@ -4,7 +4,7 @@
 |---|---|---|---|
 | F0 | Labelled finite carrier, associative unital table, positive words, E | none | build + audit pass at Repair A; internal review pass; independent review pending |
 | F1 | Lemma 2, including equivalence of positive derivations and words | F0 | build + audit pass at Repair A; internal review pass; independent review pending |
-| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | partial model build + audit pass; rank and nonadaptive budget existence, quotient multiplication and nonadaptive decision bridge checked; FV03 Repair A build and 53 audits pass (adaptive simulation/optima, worst cost, known-cell nonadaptive normalization, exact quotient carrier); further normalization and metadata drafts pending CI; full semantic bridge open |
+| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | partial model build + audit pass; rank and nonadaptive budget existence, quotient multiplication and nonadaptive decision bridge checked; FV03 Repair B build and 70 audits pass, including adaptive normalization, list/Finset equivalence and rank coefficient recovery; final semantic bridges open |
 | G0 | finite Green stability, D=J, H-size identity, regularity | F0 | not formalized; check Mathlib coverage |
 | L3 | local family factorization, exterior invariance, regular interior signatures, nonregular missing/present dichotomy | F0,G0,M0 | not formalized |
 | A0 | eqs (1),(2): minimum rank, leading coefficient, prime-factor multiplicity and composite status recovery | L3,F1 | not formalized |
@@ -43,3 +43,6 @@ Run 46171634303 / job 141061138879 at commit `63fad20bfbff51c82446c993ab507cb21d
 
 ## FV-P03-03 Repair B
 Run 46172338656 / job 141063323221 at commit `8d9842ec445a92b7a4e6dc27710e6305138e2b09`: all four previously certified modules and OracleNormalization built; MetadataBridge failed at 17:32, with expected True rather than equality after simplification. No full build or dependency audit. Repair B replaces the reflexivity proof of the simplified proposition with True.intro. The 53 previously audited declarations retain their verified evidence; nine normalization declarations have build evidence only; eight metadata declarations remain pending full build and audit. No changes to the manuscript, statements, dependency lock, or audit gates.
+
+## FV-P03-03 Repair B — verified seventh CI
+run 46172812277 job 141064791998 commit 2adbaeb4a1aecd9ff6bebeea6c6d1355e323d558: all seven library build targets and 70 declaration dependency checks passed. Normalization and metadata declarations now have build and audit evidence. Complete charged-path equivalence (not merely bounded-tree normalization), labelled-carrier transport if needed, explicit comparison of the eight worst-cost quantities and final strong-side metadata semantics remain open. M0 is partial. Independent review and all downstream results remain pending.
