@@ -1,11 +1,11 @@
 # Dependency map — manuscript v1.21, Sections 1–7
 
-| Node | Exact scope | Dependencies | Status at FV-P03-03 |
+| Node | Exact scope | Dependencies | Status at FV-P03-04 |
 |---|---|---|---|
 | F0 | Labelled finite carrier, associative unital table, positive words, E | none | build + audit pass at Repair A; internal review pass; independent review pending |
 | F1 | Lemma 2, including equivalence of positive derivations and words | F0 | build + audit pass at Repair A; internal review pass; independent review pending |
-| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | partial model build + audit pass; rank and nonadaptive budget existence, quotient multiplication and nonadaptive decision bridge checked; FV03 Repair B build and 70 audits pass, including adaptive normalization, list/Finset equivalence and rank coefficient recovery; final semantic bridges open |
-| G0 | finite Green stability, D=J, H-size identity, regularity | F0 | not formalized; check Mathlib coverage |
+| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | 88 audited declarations; internal semantic acceptance on Fin n at L=0; independent review pending; explicit transport required for later non-Fin n constructions |
+| G0 | finite Green stability, D=J, H-size identity, regularity | F0 | initial GreenBasics draft; stability and D=J and regularity drafts; size identity and reduced data recovery incomplete; CI pending |
 | L3 | local family factorization, exterior invariance, regular interior signatures, nonregular missing/present dichotomy | F0,G0,M0 | not formalized |
 | A0 | eqs (1),(2): minimum rank, leading coefficient, prime-factor multiplicity and composite status recovery | L3,F1 | not formalized |
 | L4 | exterior transport, known-presence pretests and first entry | G0,L3,M0 | not formalized |
@@ -49,3 +49,6 @@ run 46172812277 job 141064791998 commit 2adbaeb4a1aecd9ff6bebeea6c6d1355e323d558
 
 ## FV-P03-03 final closure drafts
 ChargedPaths, CostComparisons and SideDataClosure added; prior 70 checked declarations unchanged. Exact charge compression for finite raw trees on feasible histories, all-eight endpoint comparisons at L=0, actual quotient payload and redundancy of rank/leading coefficient in strong payload, finite H coefficient support. New declarations pending CI and final semantic review. Fixed labelled carrier Fin n is the chosen manuscript realization; any constructions on other carriers must later exhibit transport or use explicit Fin n labels. A terminating deterministic algorithm on a finite fibre unfolds to a finite tree by the maximum raw query count over that fibre; impossible branches can stop. This algorithm-to-tree explanation is a mathematical model interpretation, not a Lean theorem about arbitrary programs. No T1 proof or G0 acceptance.
+
+## FV-P03-03 acceptance and FV-P03-04 start
+run 46174420126 job 141069782959 commit 5044c53df30860ebd0f53e105ba1928d2d343921: complete build and all 88 exact declaration audits passed; 13 declarations have no dependencies on the allowed standard axioms. Internal semantic acceptance of M0 for the deterministic fixed labelled carrier Fin n and L=0. Finite raw tree model with free internal calculation; arbitrary programs interpreted by finite feasible-history unfolding, not independently formalized. Non-Fin n constructions must be transported explicitly when used. Independent specialist review pending. G0 now drafted in GreenBasics, with remaining Green lemma cardinal identities, regular idempotents and reduced data recovery to be checked; no L3 or T1 acceptance.
