@@ -1,6 +1,6 @@
 # P03 formal verification — FV-P03-02
 
-**Date:** 28/11/2026. **Status:** Foundations built in run 46168867936; first full build failed in OracleModel; dependency audit skipped. Revised model is an unverified draft pending CI.
+**Date:** 28/11/2026. **Status:** Foundations built in run 46168867936; first full build failed in OracleModel; dependency audit skipped. Second CI (46169537961) also failed, with one rewrite error in OracleModel; beta-reduction repair pending new CI. Model remains uncertified.
 
 Source: [manuscript v1.21](https://github.com/scientifica007/Primes_Study/blob/83b737a5a3bc3b91afe03837a54057cfe64a26c2/priority/manuscripts/sharp-indispensable-query-complexity.md), Git blob `21152a90f38ec6cc23b0e7a2270388a3569ba5e4`. No change to source branch, main or general formal branch. No T numbering. Dedicated branch: research/P03-formal-verification.
 

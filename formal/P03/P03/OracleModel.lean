@@ -276,6 +276,7 @@ theorem nonadaptive_decision_from_count [Fintype A] (F : Table A → Prop)
   obtain ⟨Q, hQ, decode, h⟩ := hs
   refine ⟨Q, hQ, fun t => decide (decode t = 0), ?_⟩
   intro T ht
+  change decide (decode (fun q => T.mul q.val.1 q.val.2) = 0) = emptyE T
   rw [h T ht, emptyE_eq_decide_count_zero]
 
 /-- Quotient multiplication on the image of mask; the unused some-labels
