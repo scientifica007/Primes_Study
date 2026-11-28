@@ -1,0 +1,33 @@
+# Dependency map — manuscript v1.21, Sections 1–7
+
+| Node | Exact scope | Dependencies | Initial status |
+|---|---|---|---|
+| F0 | Labelled finite carrier, associative unital table, positive words, E | none | draft |
+| F1 | Lemma 2, including equivalence of positive derivations and words | F0 | draft |
+| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | draft definitions; equivalence and optimal cost not formalized |
+| G0 | finite Green stability, D=J, H-size identity, regularity | F0 | not formalized; check Mathlib coverage |
+| L3 | local family factorization, exterior invariance, regular interior signatures, nonregular missing/present dichotomy | F0,G0,M0 | not formalized |
+| A0 | eqs (1),(2): minimum rank, leading coefficient, prime-factor multiplicity and composite status recovery | L3,F1 | not formalized |
+| L4 | exterior transport, known-presence pretests and first entry | G0,L3,M0 | not formalized |
+| L5 | least stabilizer classes, localization, size domination, representative pairs | L4,G0 | not formalized |
+| L6 | three-region weighted graph inequality (4), including empty groups | finite sums, ordered arithmetic | not formalized |
+| T7 | nonadaptive upper bound (5) with integer B≥2, size s≥1; (6) and s=4 | A0,L5,L6,M0 | not formalized |
+| L8 | every W array yields associative monoid; ideal and all strong data invariance | M0,G0 | not formalized |
+| L9 | exact r, H, E=empty vs singleton, including positive unit generation | L8,F1,A0 | not formalized |
+| L10 | exact pq−1 on promise; adversary zero transcript, adaptive and nonadaptive | L8,L9,M0 | not formalized |
+| T1 | all orders n≥23 parity padding; uniform upper remainder; squeeze all eight costs | T7,L10 and exact model bridge | not formalized |
+
+Theorem 1: for each of both models and each of decision/counting × adaptive/nonadaptive, ordinary limit of worst optimal cost divided by n² is 1/16, with lower floor((n−14−δ)²/16)−1−δ (δ=n mod 2) and upper n²/16+O(n^(5/3)). No substitution by order-wise examples or merely asymptotic lower bound on a subsequence. Preserve labels and all strong data; an identity constant must not be supplied freely.
+
+## Model gaps to close before theorem-level acceptance
+
+- Prove the masked-table relation plus proper-ideal assumptions is equivalent to the labelled Rees quotient and quotient map (including identity label, zero, quotient products with ideal arguments). Rank existence/uniqueness, g_r positive, H's meaning as the whole coefficient sequence, and all stronger-data fields need semantic review.
+- Use a fixed labelled carrier Fin n (or prove cardinal-preserving relabelling). Define nonempty fibres using reference table/ideal, then optimal cost by existence and least natural budget, and worst cost by finite maximum. Prove bounded-depth strategy model matches deterministic query algorithms restricted to the fibre (impossible branches may stop), nonadaptive Finset model agrees with query-list cost, and exact output semantics (true=empty). Show full-table solvability, monotonicity and decision-from-count.
+- Establish exact finite-dimensional lower family, including odd padding and equality of side data, before claiming an all-orders bound. The no-free-identity convention is mandatory.
+- No theorem may be admitted as a local assumption for a later theorem advertised as fully verified; if a conditional lemma is useful, label it conditional and expose the premise.
+- Map each declaration to a frozen statement and review its quantifiers, hypotheses, and semantics separately from compilation. Require checked build, prohibited-token scan, dependency audit, and evidence tied to exact commit. Standard axioms only (propext, Classical.choice, Quot.sound). A successful CI run cannot close a missing semantic bridge.
+- Numerical programs in the source branch are not Lean proofs; record execution evidence only from actual verified runs. No historical-priority claim without independently checked sources. In particular previous source-review assertions v1.15–v1.21 and the evaluation conversation with no recoverable tool result are unverified, not negative searches. Correct earlier unsupported citations before publication. Do not treat this inherited branch as audited source material.
+
+## Publication milestones
+
+First core theorem, then sharp extensions (T11), all-fixed-level count (T12), separation (T13) and later refinements only as needed. Review mathematical correctness and source priority independently. Preserve historical source; prepare a distinct publication manuscript after scope is chosen. 

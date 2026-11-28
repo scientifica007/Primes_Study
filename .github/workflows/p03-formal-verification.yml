@@ -1,0 +1,56 @@
+name: P03 formal verification
+on:
+  push:
+    branches: [research/P03-formal-verification]
+    paths:
+      - 'formal/P03/**'
+      - '.github/workflows/p03-formal-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: formal/P03
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify locked dependencies
+        run: |
+          lean --version
+          echo '81a1d1b081d2bf0119c0ec23caed9090145aa2e4a52d33b3c451b970ff66f85d  lake-manifest.json' | sha256sum --check
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json
+      - name: Reject prohibited proof tokens
+        run: |
+          if grep -REn '\b(sorry|admit|sorryAx|axiom|unsafe)\b' --include='*.lean' P03 P03.lean Audit.lean; then
+            exit 1
+          fi
+      - name: Build P03
+        run: lake build
+      - name: Audit theorem dependencies
+        run: |
+          set -o pipefail
+          lake env lean Audit.lean | tee /tmp/p03-audit.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          out = Path('/tmp/p03-audit.txt').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          names = ['generated_mono', 'generated_avoids', 'indispensable_iff_noWitness',
+                   'dispensable_iff_witness', 'wordValue_append', 'generated_iff_positiveWord',
+                   'strong_implies_reduced', 'adaptive_zero_indistinguishable',
+                   'nonadaptive_transcript_indistinguishable']
+          for name in names:
+              m = re.search(r"'P03\." + name + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", out)
+              assert m, 'Missing audit: ' + name
+              used = {x.strip() for x in (m.group(2) or '').split(',') if x.strip()}
+              assert used <= allowed, (name, used - allowed)
+              print(name, 'axioms:', sorted(used))
+          PY
