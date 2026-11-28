@@ -130,3 +130,17 @@ import P03
 #print axioms P03.reduced_regularity_determined
 #print axioms P03.reduced_units_determined
 #print axioms P03.reduced_green_determined
+#print axioms P03.green_right_translate
+#print axioms P03.green_left_translate
+#print axioms P03.greenL_equiv_of_R
+#print axioms P03.greenR_equiv_of_L
+#print axioms P03.greenH_equiv_of_R
+#print axioms P03.greenH_equiv_of_L
+#print axioms P03.greenL_equiv_of_J
+#print axioms P03.greenR_equiv_of_J
+#print axioms P03.greenH_equiv_of_J
+#print axioms P03.green_rectangular
+#print axioms P03.greenCell_equiv_H
+#print axioms P03.green_product_equiv
+#print axioms P03.green_class_size_identity
+#print axioms P03.green_class_sizes_constant

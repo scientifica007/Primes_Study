@@ -5,7 +5,7 @@
 | F0 | Labelled finite carrier, associative unital table, positive words, E | none | build + audit pass at Repair A; internal review pass; independent review pending |
 | F1 | Lemma 2, including equivalence of positive derivations and words | F0 | build + audit pass at Repair A; internal review pass; independent review pending |
 | M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | 88 audited declarations; internal semantic acceptance on Fin n at L=0; independent review pending; explicit transport required for later non-Fin n constructions |
-| G0 | finite Green stability, D=J, H-size identity, regularity | F0 | GreenBasics build and audit pass; GreenMetadata drafts pending CI; Green lemma and size identity remain open |
+| G0 | finite Green stability, D=J, H-size identity, regularity | F0 | GreenBasics and GreenMetadata build and audit pass; GreenCardinality drafts pending CI and final review |
 | L3 | local family factorization, exterior invariance, regular interior signatures, nonregular missing/present dichotomy | F0,G0,M0 | not formalized |
 | A0 | eqs (1),(2): minimum rank, leading coefficient, prime-factor multiplicity and composite status recovery | L3,F1 | not formalized |
 | L4 | exterior transport, known-presence pretests and first entry | G0,L3,M0 | not formalized |
@@ -61,3 +61,6 @@ run 46176811041 job 141077260439 commit 71ff49f469aa1ba1521873f4150b5dd9b66527d6
 
 ## FV-P03-04 Repair B
 Run 46177125103 / job 141078240301 at exact commit `8ef4845c6ea40e82a471bc6c88bc9f353f75de67`: locked dependencies and prohibited-token scan passed; all ten previously certified source modules built. GreenMetadata failed with one reported diagnostic at 179:31 in reduced_green_determined. Unfolding GreenH after GreenL and GreenR reintroduced the folded predicates, leaving the H-component equivalence unproved. Repair unfolds GreenH first and simplifies GreenL, GreenR, GreenJ and JLe along with the supplied ideal equalities in a single simp only pass. No statement or earlier verified source altered; audit of 131 declarations skipped and must be rerun. G0 partial; class-size identity remains open.
+
+## FV-P03-04 Repair B and GreenCardinality
+run 46177729494 job 141080127920 commit 7d3a41efc761cc4ee092d271e8fb177b3b70bcea: complete build and all 131 exact declaration audits passed; 27 declarations without dependencies on the permitted standard axioms. GreenMetadata internally reviewed against manuscript Section 2. GreenCardinality now drafts explicit Green lemma translations, class equivalences, rectangular intersections, incidence swap and exact product equivalence; size identity and constancy pending CI. G0 remains partial until full build/audit and semantic review. No L3 or T1 acceptance.
