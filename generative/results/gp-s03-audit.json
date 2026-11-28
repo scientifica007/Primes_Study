@@ -1,0 +1,10 @@
+{
+  "world_record_pairs": 16,
+  "truthful_record_pairs": 9,
+  "record_fibers": 4,
+  "ambiguous_record_fibers": 2,
+  "epistemic_observations": 324,
+  "strict_information_gains": 180,
+  "unchanged_information": 144,
+  "independence_cases": 4
+}

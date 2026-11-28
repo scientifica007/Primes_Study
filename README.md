@@ -3,9 +3,12 @@
 
 **تاريخ التأسيس:** 28/11/2026  
 **الفرع:** `research/generative-primality`  
-**الحالة:** GP-S02 مكتملة؛ GP-T01–GP-T10، لا ادعاء أسبقية.
+**الحالة:** GP-S03 مكتملة؛ GP-T01–GP-T14، لا ادعاء أسبقية.
 
 ## أحدث دراسة
+[GP-S03 — إنتاج الكائن والمعرفة عنه](generative/studies/GP-S03-production-and-knowledge.md): فصل ظهور الهدف والسجل والمعرفة، وحدود الاستنتاج من السجل، وشروط الظهور الفعلي. [التدقيق](generative/results/gp-s03-audit.json).
+
+## الدراسات السابقة
 [GP-S02 — الهوية المرجعية](generative/studies/GP-S02-reference-identity.md): تغيير الهوية، خارج القسمة، حدود حفظ التوليد، وسبق siphons. [التدقيق](generative/results/gp-s02-audit.json).
 
 ## الدراسة السابقة
