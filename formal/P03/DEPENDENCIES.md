@@ -4,7 +4,7 @@
 |---|---|---|---|
 | F0 | Labelled finite carrier, associative unital table, positive words, E | none | build + audit pass at Repair A; internal review pass; independent review pending |
 | F1 | Lemma 2, including equivalence of positive derivations and words | F0 | build + audit pass at Repair A; internal review pass; independent review pending |
-| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | partial model build + audit pass; rank and nonadaptive budget existence, quotient multiplication and nonadaptive decision bridge checked; FV03 extensions drafted (adaptive simulation/optima, worst cost, known-cell nonadaptive normalization, exact quotient carrier); CI and remaining semantic bridge open |
+| M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | partial model build + audit pass; rank and nonadaptive budget existence, quotient multiplication and nonadaptive decision bridge checked; FV03 Repair A build and 53 audits pass (adaptive simulation/optima, worst cost, known-cell nonadaptive normalization, exact quotient carrier); further normalization and metadata drafts pending CI; full semantic bridge open |
 | G0 | finite Green stability, D=J, H-size identity, regularity | F0 | not formalized; check Mathlib coverage |
 | L3 | local family factorization, exterior invariance, regular interior signatures, nonregular missing/present dichotomy | F0,G0,M0 | not formalized |
 | A0 | eqs (1),(2): minimum rank, leading coefficient, prime-factor multiplicity and composite status recovery | L3,F1 | not formalized |
@@ -37,3 +37,6 @@ Run 46170057425 / job 141056210423 at commit `3b11752bb08fc5cc48ed7b627629f059d3
 
 ## FV-P03-03 scope
 New drafts in OracleCosts and ReesBridge; prior build evidence remains tied to Repair A. Pending CI; no new certification. Adaptive known-cell pruning and exact cost model normalization, list-to-set converse, h_r=g_r and complete metadata review remain open. See [batch report](reviews/FV-P03-03.md).
+
+## FV-P03-03 Repair A and continuation
+Run 46171634303 / job 141061138879 at commit `63fad20bfbff51c82446c993ab507cb21d678542`: all 53 declaration audits and complete build passed. OracleCosts and ReesBridge internally checked against their precise definitions; model bridge remains partial. New OracleNormalization and MetadataBridge declarations pending CI. Main theorem uses L=0, not arbitrary L. Remaining: complete semantic review of stronger metadata and all-orders cost comparisons; demonstrate exact charged-path model equivalence and labelled relabelling where needed. No Green results yet.
