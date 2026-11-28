@@ -5,7 +5,7 @@
 | F0 | Labelled finite carrier, associative unital table, positive words, E | none | build + audit pass at Repair A; internal review pass; independent review pending |
 | F1 | Lemma 2, including equivalence of positive derivations and words | F0 | build + audit pass at Repair A; internal review pass; independent review pending |
 | M0 | Reduced/strong side data, fixed ideal, rank, ordinary and minimal counts, deterministic adaptive/nonadaptive query costs | F0 | 88 audited declarations; internal semantic acceptance on Fin n at L=0; independent review pending; explicit transport required for later non-Fin n constructions |
-| G0 | finite Green stability, D=J, H-size identity, regularity | F0 | initial GreenBasics draft; stability and D=J and regularity drafts; size identity and reduced data recovery incomplete; CI pending |
+| G0 | finite Green stability, D=J, H-size identity, regularity | F0 | GreenBasics build and audit pass; GreenMetadata drafts pending CI; Green lemma and size identity remain open |
 | L3 | local family factorization, exterior invariance, regular interior signatures, nonregular missing/present dichotomy | F0,G0,M0 | not formalized |
 | A0 | eqs (1),(2): minimum rank, leading coefficient, prime-factor multiplicity and composite status recovery | L3,F1 | not formalized |
 | L4 | exterior transport, known-presence pretests and first entry | G0,L3,M0 | not formalized |
@@ -55,3 +55,6 @@ run 46174420126 job 141069782959 commit 5044c53df30860ebd0f53e105ba1928d2d343921
 
 ## FV-P03-04 Repair A
 Run 46175254854 / job 141072381900 at commit `b34b12cc52305fb844fccf8aba629b192bc5cd8d`: locked dependencies and prohibited-token scan passed; all nine existing source modules built; GreenBasics failed with one reported diagnostic at 57:8 in greenJ_iff_mutual (rewrite could not find twoSidedIdeal T x under the folded JLe predicate). Whole build failed and dependency audit of 114 declarations was skipped. Repair exposes both subset goals and transports membership in each direction using equality of the ideals. All statements and previous checked files preserved. Repair A requires new CI; G0 remains partial.
+
+## FV-P03-04 Repair A and GreenMetadata
+run 46176811041 job 141077260439 commit 71ff49f469aa1ba1521873f4150b5dd9b66527d6: complete build and all 114 exact declaration audits passed; 23 declarations with no axiom dependencies. GreenBasics internally reviewed as classical finite-monoid facts matching Section 2. GreenMetadata adds witness forms of L/R, idempotent local identities, finite one-sided inverse criterion, quotient lifting of exterior regularity, known-product recovery of interior regularity, and invariance of units, Green relations and J preorder from reduced data. New drafts pending CI. Green lemma bijections and size identity still open; no G0 closure or L3 acceptance.
