@@ -179,7 +179,8 @@ theorem reduced_green_determined [Fintype A] (T U : Table A) (K : Set A)
     (JLe T x y ↔ JLe U x y) := by
   obtain ⟨_,_,_,_,hlr,_,_,_⟩ := he
   have hj := twoSidedIdeal_determined T U hlr
-  unfold GreenL GreenR GreenJ GreenH JLe
-  simp only [(hlr x).1,(hlr y).1,(hlr x).2,(hlr y).2,hj x,hj y, iff_self, and_self]
+  unfold GreenH
+  simp only [GreenL, GreenR, GreenJ, JLe, (hlr x).1, (hlr y).1,
+    (hlr x).2, (hlr y).2, hj x, hj y, iff_self, and_self]
 
 end P03
